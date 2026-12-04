@@ -3,17 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>سجل رصد الدرجات والمحصلات - أ. عمر حسان عبره</title>
+    <title>سجل الدرجات والمحصلات الشهري والفصلي - أ. عمر عبره</title>
 
-    <!-- الخطوط العربية الرسمية الواضحة -->
+    <!-- خط القاهرة العربي الواضح والأنيق -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 
-    <!-- Tailwind CSS للتنسيق المتجاوب -->
+    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
 
-    <!-- مكتبات html2canvas و jsPDF لتصدير السجل إلى PDF بحروف عربية متصلة وسليمة 100% -->
+    <!-- مكتبات html2canvas و jsPDF لتصدير PDF بحروف عربية متصلة وسليمة 100% -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 
@@ -24,76 +24,23 @@
             color: #0f172a;
         }
 
-        /* حاوية ورقة السجل بمقاس A4 أفقي (Landscape) لاستيعاب الأشهر الثلاثة والمحصلة بوضوح */
-        .register-wrapper {
-            width: 100%;
-            overflow-x: auto;
-            padding: 12px 0;
-            display: flex;
-            justify-content: center;
-        }
-
-        .register-sheet {
-            width: 1320px; /* عرض أفقي واسع يستوعب الأشهر الأربعة والمحصلات بوضوح تام */
-            min-width: 1320px;
-            min-height: 820px;
-            background-color: #ffffff;
-            padding: 22px 24px;
-            box-shadow: 0 12px 35px rgba(15, 23, 42, 0.14);
-            border-radius: 4px;
-            box-sizing: border-box;
-            position: relative;
-        }
-
-        /* تنسيقات الجدول الرسمي */
-        .official-table {
-            width: 100%;
-            border-collapse: collapse;
-            font-size: 11px;
-            text-align: center;
-        }
-
-        .official-table th,
-        .official-table td {
-            border: 1.3px solid #334155;
-            padding: 4px 2px;
-            vertical-align: middle;
-        }
-
-        .official-table thead th {
-            font-weight: 800;
-            color: #0f172a;
-        }
-
-        /* ألوان ترويسات الأشهر الأربعة للتمييز البصري المريح */
-        .th-main { background-color: #e2e8f0; }
-        .th-m1 { background-color: #dbeafe; color: #1e3a8a !important; }
-        .th-m2 { background-color: #dcfce7; color: #14532d !important; }
-        .th-m3 { background-color: #fef3c7; color: #78350f !important; }
-        .th-m4 { background-color: #fce7f3; color: #831843 !important; }
-        .th-final { background-color: #ede9fe; color: #4c1d95 !important; }
-
-        .td-m1-sum { background-color: #eff6ff; font-weight: 900; color: #1d4ed8; font-size: 11.5px; }
-        .td-m2-sum { background-color: #f0fdf4; font-weight: 900; color: #15803d; font-size: 11.5px; }
-        .td-m3-sum { background-color: #fffbeb; font-weight: 900; color: #b45309; font-size: 11.5px; }
-        .td-m4-sum { background-color: #fdf2f8; font-weight: 900; color: #be185d; font-size: 11.5px; }
-        .td-final-sum { background-color: #f5f3ff; font-weight: 900; color: #5b21b6; font-size: 12px; }
-        .td-final-avg { background-color: #ede9fe; font-weight: 900; color: #4c1d95; font-size: 12.5px; }
-
         /* حقول إدخال الدرجات داخل الجدول */
         .score-input {
             width: 100%;
-            max-width: 28px;
+            max-width: 34px;
+            min-height: 28px;
             text-align: center;
             font-family: 'Cairo', sans-serif;
-            font-weight: 700;
-            font-size: 11.5px;
+            font-weight: 800;
+            font-size: 12px;
             color: #0f172a;
-            background: transparent;
-            border: none;
+            background-color: #ffffff;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 5px;
             outline: none;
             padding: 2px 0;
             -moz-appearance: textfield;
+            cursor: text;
         }
         .score-input::-webkit-outer-spin-button,
         .score-input::-webkit-inner-spin-button {
@@ -102,32 +49,32 @@
         }
         .score-input:focus {
             background-color: #fef08a;
-            border-radius: 4px;
+            border-color: #4f46e5;
+            box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.2);
         }
 
+        /* حقل إدخال وتعديل اسم الطالب داخل الجدول */
         .name-input {
             width: 100%;
+            min-height: 28px;
             text-align: right;
             font-family: 'Cairo', sans-serif;
             font-weight: 700;
-            font-size: 11.5px;
+            font-size: 12px;
             color: #0f172a;
-            background: transparent;
-            border: none;
+            background-color: #ffffff;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 5px;
             outline: none;
-            padding: 2px 5px;
+            padding: 2px 8px;
+            cursor: text;
         }
         .name-input:focus {
             background-color: #fef9c3;
-            border-radius: 4px;
+            border-color: #4f46e5;
+            box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.2);
         }
 
-        /* إخفاء الأعمدة غير المختارة عند التصدير المخصص لشهر أو شهرين أو ثلاثة */
-        .pdf-hide-col {
-            display: none !important;
-        }
-
-        /* تنسيق الطباعة A4 أفقي نظيف */
         @media print {
             body {
                 background: #fff !important;
@@ -137,21 +84,16 @@
             .no-print {
                 display: none !important;
             }
-            .register-wrapper {
-                padding: 0 !important;
-                overflow: visible !important;
-                display: block !important;
-            }
-            .register-sheet {
+            #registerSheet {
+                box-shadow: none !important;
+                border: none !important;
+                padding: 4mm !important;
                 width: 100% !important;
                 min-width: 100% !important;
-                min-height: auto !important;
-                box-shadow: none !important;
-                border-radius: 0 !important;
-                padding: 6mm 8mm !important;
-                margin: 0 !important;
-                -webkit-print-color-adjust: exact !important;
-                print-color-adjust: exact !important;
+            }
+            .score-input, .name-input {
+                border: none !important;
+                background: transparent !important;
             }
             @page {
                 size: A4 landscape;
@@ -162,92 +104,48 @@
 </head>
 <body class="min-h-screen pb-10">
 
-    <!-- الشريط العلوي للتطبيق -->
+    <!-- الشريط العلوي -->
     <header class="no-print bg-gradient-to-l from-slate-900 via-indigo-950 to-slate-900 text-white shadow-lg sticky top-0 z-40">
         <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
             <div class="flex items-center gap-3">
-                <div class="w-11 h-11 rounded-xl bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center text-emerald-300 shadow-inner">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                    </svg>
+                <div class="w-10 h-10 rounded-xl bg-indigo-500/20 border border-indigo-400/40 flex items-center justify-center text-xl">
+                    📊
                 </div>
                 <div>
-                    <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-white">سجل رصد الدرجات والمحصلات الشهري والفصلي</h1>
-                    <p class="text-xs text-indigo-200 font-medium">إعداد خاص: الأستاذ / عمر حسان محمد عوض عبره • الفصل الدراسي الثاني</p>
+                    <h1 class="text-base sm:text-lg font-black text-white">سجل رصد الدرجات والمحصلات الشهري والفصلي</h1>
+                    <p class="text-xs text-indigo-200 font-semibold">إعداد: الأستاذ / عمر حسان محمد عوض عبره — الفصل الدراسي الثاني</p>
                 </div>
             </div>
 
             <div class="flex flex-wrap items-center gap-2">
-                <button onclick="saveToLocal()" class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs sm:text-sm font-bold flex items-center gap-1.5 transition active:scale-95 shadow">
-                    <span>💾</span>
-                    <span>حفظ السجل</span>
+                <button onclick="openEditModal(0)" class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-extrabold text-xs sm:text-sm flex items-center gap-1.5 shadow transition active:scale-95">
+                    <span>✏️</span>
+                    <span>تعديل الأسماء والدرجات</span>
                 </button>
-                <button onclick="togglePdfModal()" id="pdfBtn" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold flex items-center gap-1.5 transition active:scale-95 shadow">
+                <button onclick="openPdfModal()" class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-xs sm:text-sm flex items-center gap-1.5 shadow transition active:scale-95">
                     <span>📄</span>
-                    <span>تنزيل PDF (كامل أو مخصص)</span>
-                </button>
-                <button onclick="window.print()" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-bold flex items-center gap-1.5 transition active:scale-95">
-                    <span>🖨️</span>
-                    <span>طباعة</span>
+                    <span>تنزيل PDF</span>
                 </button>
             </div>
         </div>
     </header>
 
-    <!-- صندوق الإشعارات الذكي (بديل alert) -->
+    <!-- صندوق الإشعارات الأنيق (بديل alert) -->
     <div id="toastBox" class="no-print fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden transition-all duration-300">
-        <div id="toastInner" class="px-5 py-3 rounded-2xl shadow-2xl text-white font-bold text-sm flex items-center gap-2.5 bg-slate-800 border border-slate-700">
+        <div id="toastInner" class="px-5 py-3 rounded-2xl shadow-2xl text-white font-bold text-sm flex items-center gap-2.5 bg-emerald-600">
             <span id="toastIcon">✅</span>
             <span id="toastMessage">تمت العملية بنجاح</span>
         </div>
     </div>
 
-    <main class="max-w-7xl mx-auto px-3 sm:px-4 pt-5">
+    <main class="max-w-7xl mx-auto px-3 sm:px-4 pt-4">
 
-        <!-- لوحة التحكم وإعدادات الفصل والطلاب (تُخفى عند الطباعة) -->
-        <section class="no-print bg-white rounded-2xl shadow-md border border-slate-200 p-4 sm:p-5 mb-5">
-            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-100">
-                <div class="flex items-center gap-2">
-                    <span class="w-8 h-8 rounded-lg bg-indigo-100 text-indigo-700 flex items-center justify-center font-extrabold text-sm">⚙️</span>
-                    <div>
-                        <h2 class="text-base font-extrabold text-slate-800">إعدادات الكشف وإضافة الطلاب (يدوياً أو من صورة الكشف)</h2>
-                        <p class="text-xs text-slate-500">يشمل الأشهر الأربعة (جمادى الأولى، جمادى الآخرة، رجب، شعبان) مع محصلة كل شهر والمحصلة العامة تلقائياً</p>
-                    </div>
-                </div>
-                <div class="flex flex-wrap items-center gap-2">
-                    <button onclick="triggerImageOcr()" class="px-3.5 py-1.5 rounded-xl bg-gradient-to-l from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white font-extrabold text-xs transition flex items-center gap-1.5 shadow">
-                        <span>📷</span>
-                        <span>استخراج الأسماء من صورة كشف</span>
-                    </button>
-                    <input type="file" id="rosterImageInput" accept="image/*" class="hidden" onchange="handleRosterImageUpload(event)">
-
-                    <button onclick="toggleBulkModal()" class="px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-bold text-xs transition flex items-center gap-1">
-                        <span>📋</span>
-                        <span>لصق أسماء</span>
-                    </button>
-                    <button onclick="addStudentRow()" class="px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-bold text-xs transition flex items-center gap-1">
-                        <span>➕</span>
-                        <span>إضافة طالب/ة</span>
-                    </button>
-                    <button onclick="fillDemoGrades()" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition">
-                        ✨ درجات تجريبية
-                    </button>
-                </div>
-            </div>
-
-            <!-- شريط حالة استخراج الأسماء من الصورة (يظهر أثناء المعالجة) -->
-            <div id="ocrProgressBox" class="hidden mb-4 p-3 rounded-xl bg-violet-50 border border-violet-200 flex items-center justify-between gap-3">
-                <div class="flex items-center gap-2.5 text-violet-900 font-bold text-xs sm:text-sm">
-                    <span class="inline-block w-5 h-5 border-2 border-violet-600 border-t-transparent rounded-full animate-spin"></span>
-                    <span id="ocrProgressText">جاري قراءة الصورة واستنباط أسماء الطلاب/الطالبات بالذكاء الاصطناعي...</span>
-                </div>
-            </div>
-
-            <!-- حقول البيانات الأساسية للكشف -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
-                <div class="lg:col-span-2">
-                    <label class="block text-xs font-bold text-slate-700 mb-1">المدرسة</label>
-                    <select id="schoolSelect" onchange="syncMeta()" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs sm:text-sm font-bold text-slate-800 focus:border-indigo-500 focus:bg-white focus:outline-none">
+        <!-- لوحة بيانات الصف والأدوات -->
+        <section class="no-print bg-white rounded-2xl shadow-sm border border-slate-200 p-4 mb-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-4">
+                <div>
+                    <label class="block text-xs font-extrabold text-slate-700 mb-1">المدرسة</label>
+                    <select id="schoolInput" onchange="syncHeaderFields()" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs sm:text-sm font-bold text-slate-800 focus:border-indigo-500 focus:bg-white focus:outline-none">
                         <option value="مدارس شموع الأمل الأهلية النموذجية">مدارس شموع الأمل الأهلية النموذجية</option>
                         <option value="مدرسة سليمان خليل الثانوية">مدرسة سليمان خليل الثانوية</option>
                         <option value="مدرسة خولة بنت الأزور للبنات">مدرسة خولة بنت الأزور للبنات</option>
@@ -255,220 +153,296 @@
                 </div>
 
                 <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1">المادة الدراسية</label>
-                    <select id="subjectSelect" onchange="syncMeta()" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs sm:text-sm font-bold text-slate-800 focus:border-indigo-500 focus:bg-white focus:outline-none">
-                        <option value="الفيزياء">الفيزياء</option>
-                        <option value="الكيمياء">الكيمياء</option>
-                        <option value="العلوم العامة">العلوم العامة</option>
-                        <option value="الرياضيات">الرياضيات</option>
+                    <label class="block text-xs font-extrabold text-slate-700 mb-1">الصف الدراسي</label>
+                    <select id="gradeInput" onchange="syncHeaderFields()" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs sm:text-sm font-bold text-slate-800 focus:border-indigo-500 focus:bg-white focus:outline-none">
+                        <option value="الأول الثانوي">الأول الثانوي</option>
+                        <option value="الثاني الثانوي">الثاني الثانوي</option>
+                        <option value="الثالث الثانوي">الثالث الثانوي</option>
+                        <option value="التاسع الأساسي">التاسع الأساسي</option>
+                        <option value="الثامن الأساسي">الثامن الأساسي</option>
+                        <option value="السابع الأساسي">السابع الأساسي</option>
                     </select>
                 </div>
 
                 <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1">الصف والشعبة</label>
-                    <input type="text" id="gradeInput" value="الأول الثانوي - أ" oninput="syncMeta()" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs sm:text-sm font-bold text-slate-800 focus:border-indigo-500 focus:bg-white focus:outline-none">
+                    <label class="block text-xs font-extrabold text-slate-700 mb-1">المادة</label>
+                    <input type="text" id="subjectInput" value="الفيزياء" oninput="syncHeaderFields()" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs sm:text-sm font-bold text-slate-800 focus:border-indigo-500 focus:bg-white focus:outline-none">
                 </div>
 
                 <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1">العام الدراسي</label>
-                    <input type="text" id="yearInput" value="1447 - 1448 هـ / 2026 م" oninput="syncMeta()" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-2.5 py-2 text-xs font-bold text-slate-800 focus:border-indigo-500 focus:bg-white focus:outline-none text-center">
+                    <label class="block text-xs font-extrabold text-slate-700 mb-1">العام الدراسي</label>
+                    <input type="text" id="yearInput" value="1447هـ / 2026م" oninput="syncHeaderFields()" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs sm:text-sm font-bold text-slate-800 focus:border-indigo-500 focus:bg-white focus:outline-none">
                 </div>
             </div>
 
-            <!-- إحصائيات سريعة ذكية -->
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-4 pt-3 border-t border-slate-100">
-                <div class="bg-slate-50 rounded-xl p-2.5 border border-slate-200/70 flex items-center justify-between">
-                    <span class="text-xs font-bold text-slate-500">إجمالي الطلاب:</span>
-                    <span id="statTotalStudents" class="text-sm font-black text-slate-800">0</span>
+            <!-- شريط الأزرار التفاعلية -->
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-100">
+                <div class="flex flex-wrap items-center gap-2">
+                    <button onclick="openAddStudentModal()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs transition flex items-center gap-1.5 shadow">
+                        <span>➕</span>
+                        <span>إضافة طالب/ة بالاسم</span>
+                    </button>
+
+                    <button onclick="openEditModal(0)" class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-extrabold text-xs transition flex items-center gap-1.5 shadow">
+                        <span>✏️</span>
+                        <span>تعديل الأسماء والدرجات</span>
+                    </button>
+
+                    <button onclick="triggerImageOcr()" class="px-3.5 py-2 rounded-xl bg-gradient-to-l from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white font-extrabold text-xs transition flex items-center gap-1.5 shadow">
+                        <span>📷</span>
+                        <span>استخراج الأسماء من صورة كشف</span>
+                    </button>
+                    <input type="file" id="rosterImageInput" accept="image/*" class="hidden" onchange="handleRosterImageUpload(event)">
+
+                    <button onclick="toggleBulkModal()" class="px-3 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-bold text-xs transition flex items-center gap-1">
+                        <span>📋</span>
+                        <span>لصق قائمة أسماء</span>
+                    </button>
+
+                    <button onclick="fillDemoGrades()" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition">
+                        ✨ درجات تجريبية
+                    </button>
                 </div>
-                <div class="bg-emerald-50 rounded-xl p-2.5 border border-emerald-200/70 flex items-center justify-between">
-                    <span class="text-xs font-bold text-emerald-700">المتفوقون (≥ 18):</span>
-                    <span id="statTopStudents" class="text-sm font-black text-emerald-800">0</span>
-                </div>
-                <div class="bg-indigo-50 rounded-xl p-2.5 border border-indigo-200/70 flex items-center justify-between">
-                    <span class="text-xs font-bold text-indigo-700">متوسط المحصلة العامة:</span>
-                    <span id="statClassAvg" class="text-sm font-black text-indigo-800">0.0 / 20</span>
-                </div>
-                <div class="bg-rose-50 rounded-xl p-2.5 border border-rose-200/70 flex items-center justify-between">
-                    <span class="text-xs font-bold text-rose-700">يحتاجون متابعة (&lt; 10):</span>
-                    <span id="statWeakStudents" class="text-sm font-black text-rose-800">0</span>
+
+                <div class="flex items-center gap-2">
+                    <button onclick="openPdfModal()" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-xs transition flex items-center gap-1.5 shadow">
+                        <span>📄</span>
+                        <span>تنزيل PDF</span>
+                    </button>
+                    <button onclick="window.print()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-bold text-xs transition">
+                        🖨️ طباعة
+                    </button>
                 </div>
             </div>
         </section>
 
-        <!-- تلميح الاستخدام -->
-        <div class="no-print flex flex-wrap items-center justify-between px-2 mb-1 text-xs text-slate-500 font-semibold gap-2">
-            <span>💡 كل شهر مقسم إلى (<strong>5 شفوي + 5 تحريري + 5 مواظبة + 5 واجبات</strong> = <strong>محصلة الشهر من 20</strong>)، وفي اليسار تظهر <strong>المحصلة العامة للأشهر الأربعة</strong>.</span>
-            <button onclick="clearAllGrades()" class="text-rose-600 hover:underline font-bold">تصفير جميع الدرجات</button>
+        <!-- شريط تقدم قراءة الصورة بالذكاء الاصطناعي -->
+        <div id="ocrProgressBox" class="no-print hidden mb-4 bg-indigo-50 border border-indigo-200 rounded-2xl p-4 flex items-center gap-3 shadow-sm">
+            <div class="w-5 h-5 border-2 border-indigo-600 border-t-transparent rounded-full animate-spin"></div>
+            <span id="ocrProgressText" class="text-xs sm:text-sm font-extrabold text-indigo-900">جاري معالجة الصورة واستخراج الأسماء...</span>
         </div>
 
-        <!-- ===================================================================== -->
-        <!-- ورقة كشف الدرجات الرسمية (الأشهر الأربعة + محصلة كل شهر + المحصلة العامة) -->
-        <!-- ===================================================================== -->
-        <div class="register-wrapper">
-            <div id="registerSheet" class="register-sheet">
-                
+        <!-- بطاقات الإحصائيات السريعة للصف -->
+        <section class="no-print grid grid-cols-2 sm:grid-cols-4 gap-3 mb-4">
+            <div class="bg-white rounded-2xl p-3 border border-slate-200 shadow-sm flex items-center justify-between">
+                <div>
+                    <p class="text-[11px] font-bold text-slate-500">إجمالي الطلاب</p>
+                    <p id="statTotalStudents" class="text-lg font-black text-slate-800">0</p>
+                </div>
+                <span class="text-xl">👨‍🎓</span>
+            </div>
+            <div class="bg-white rounded-2xl p-3 border border-slate-200 shadow-sm flex items-center justify-between">
+                <div>
+                    <p class="text-[11px] font-bold text-slate-500">المتفوقون (18+)</p>
+                    <p id="statExcellent" class="text-lg font-black text-emerald-600">0</p>
+                </div>
+                <span class="text-xl">🌟</span>
+            </div>
+            <div class="bg-white rounded-2xl p-3 border border-slate-200 shadow-sm flex items-center justify-between">
+                <div>
+                    <p class="text-[11px] font-bold text-slate-500">متوسط المحصلة</p>
+                    <p id="statAverage" class="text-lg font-black text-indigo-600">0</p>
+                </div>
+                <span class="text-xl">📊</span>
+            </div>
+            <div class="bg-white rounded-2xl p-3 border border-slate-200 shadow-sm flex items-center justify-between">
+                <div>
+                    <p class="text-[11px] font-bold text-slate-500">بحاجة لمتابعة (&lt;10)</p>
+                    <p id="statNeedHelp" class="text-lg font-black text-rose-600">0</p>
+                </div>
+                <span class="text-xl">⚠️</span>
+            </div>
+        </section>
+
+        <!-- تلميح سريع -->
+        <div class="no-print mb-2 px-1 flex flex-wrap items-center justify-between text-xs text-slate-600 font-bold">
+            <span>💡 يمكنك الكتابة مباشرة داخل أي خانة في الجدول، أو الضغط على زر <strong>"✏️ تعديل الأسماء والدرجات"</strong> لتعديل كل طالب بسهولة.</span>
+        </div>
+
+        <!-- حاوية كشف الدرجات القابل للطباعة والتصدير -->
+        <div class="overflow-x-auto pb-4">
+            <div id="registerSheet" class="bg-white rounded-2xl shadow-lg border border-slate-300 p-4 sm:p-5 min-w-[1120px]">
                 <!-- ترويسة الكشف الرسمية -->
-                <div class="flex items-center justify-between border-b-2 border-slate-800 pb-2.5 mb-3">
-                    <div class="text-right space-y-0.5">
-                        <p class="text-xs font-bold text-slate-600">الجمهورية اليمنية - وزارة التربية والتعليم</p>
-                        <p id="sheetSchool" class="text-sm font-black text-slate-900">المدرسة: مدارس شموع الأمل الأهلية النموذجية</p>
-                        <p id="sheetSubjectGrade" class="text-xs font-extrabold text-indigo-900">المادة: الفيزياء &nbsp;|&nbsp; الصف: الأول الثانوي - أ</p>
+                <div class="flex flex-wrap items-center justify-between border-b-2 border-slate-800 pb-3 mb-3 gap-2">
+                    <div class="text-xs font-extrabold text-slate-800 space-y-1">
+                        <div>المدرسة: <span id="sheetSchool" class="text-indigo-900">مدارس شموع الأمل الأهلية النموذجية</span></div>
+                        <div>المعلم: <span class="text-slate-900">الأستاذ / عمر حسان محمد عوض عبره</span></div>
                     </div>
-
                     <div class="text-center">
-                        <div class="inline-block bg-slate-900 text-white px-5 py-1.5 rounded-xl font-black text-base tracking-wide shadow-sm">
-                            كشف رصد الدرجات والمحصلات الشهرية والفصلية
-                        </div>
-                        <p id="sheetTermTitle" class="text-xs font-extrabold text-slate-700 mt-1">الفصل الدراسي الثاني (جمادى الأولى • جمادى الآخرة • رجب • شعبان) &nbsp;|&nbsp; العام: 1447 - 1448 هـ</p>
+                        <h2 class="text-base sm:text-lg font-black text-slate-900">كشف رصد الدرجات والمحصلات الشهري والفصلي</h2>
+                        <p class="text-xs font-bold text-slate-600">الفصل الدراسي الثاني (جمادى الأولى - جمادى الآخرة - رجب - شعبان)</p>
                     </div>
-
-                    <div class="text-left space-y-0.5">
-                        <p class="text-xs font-extrabold text-slate-900">أستاذ المادة: أ. عمر حسان محمد عوض عبره</p>
-                        <p class="text-xs font-bold text-slate-600">محصلة كل شهر: 20 درجة | المحصلة العامة: 20 درجة</p>
-                        <p class="text-[11px] font-bold text-slate-500">توزيع الشهر: (5 شفوي + 5 تحريري + 5 مواظبة + 5 واجبات)</p>
+                    <div class="text-xs font-extrabold text-slate-800 space-y-1 text-left">
+                        <div>الصف: <span id="sheetGrade" class="text-indigo-900">الأول الثانوي</span></div>
+                        <div>المادة: <span id="sheetSubject" class="text-indigo-900">الفيزياء</span> | العام: <span id="sheetYear">1447هـ / 2026م</span></div>
                     </div>
                 </div>
 
-                <!-- الجدول الرئيسي للدرجات -->
-                <table class="official-table" id="gradesTable">
+                <!-- جدول الرصد -->
+                <table id="gradesTable" class="w-full border-collapse text-center text-[11px]">
                     <thead>
-                        <!-- الصف الأول من الترويسة: الأشهر الأربعة والمحصلة العامة -->
-                        <tr>
-                            <th rowspan="2" class="th-main w-7">م</th>
-                            <th rowspan="2" class="th-main w-48">اسم الطالب / الطالبة</th>
+                        <tr class="bg-slate-800 text-white font-extrabold">
+                            <th rowspan="2" class="border border-slate-600 px-1.5 py-2 w-8">م</th>
+                            <th rowspan="2" class="border border-slate-600 px-2 py-2 min-w-[175px] text-right">اسم الطالب / الطالبة</th>
                             
-                            <th colspan="5" class="th-m1 col-m1">شهر جمادى الأولى (20)</th>
-                            <th colspan="5" class="th-m2 col-m2">شهر جمادى الآخرة (20)</th>
-                            <th colspan="5" class="th-m3 col-m3">شهر رجب (20)</th>
-                            <th colspan="5" class="th-m4 col-m4">شهر شعبان (20)</th>
+                            <th colspan="5" class="border border-slate-600 py-1.5 bg-sky-900 col-m1">شهر جمادى الأولى (20)</th>
+                            <th colspan="5" class="border border-slate-600 py-1.5 bg-emerald-900 col-m2">شهر جمادى الآخرة (20)</th>
+                            <th colspan="5" class="border border-slate-600 py-1.5 bg-amber-900 col-m3">شهر رجب (20)</th>
+                            <th colspan="5" class="border border-slate-600 py-1.5 bg-purple-900 col-m4">شهر شعبان (20)</th>
                             
-                            <th colspan="3" class="th-final col-final">المحصلة العامة للفصل</th>
-                            <th rowspan="2" class="th-main no-print w-9">حذف</th>
+                            <th colspan="3" class="border border-slate-600 py-1.5 bg-slate-950 col-final">المحصلة العامة</th>
+                            <th rowspan="2" class="no-print border border-slate-600 px-2 py-2 w-24">تعديل / حذف</th>
                         </tr>
-                        <!-- الصف الثاني من الترويسة: البنود التفصيلية لكل شهر -->
-                        <tr>
+                        <tr class="bg-slate-100 text-slate-800 font-extrabold text-[10px]">
                             <!-- جمادى الأولى -->
-                            <th class="th-m1 w-8 col-m1">شفوي<br><span class="text-[9px]">(5)</span></th>
-                            <th class="th-m1 w-8 col-m1">تحريري<br><span class="text-[9px]">(5)</span></th>
-                            <th class="th-m1 w-8 col-m1">مواظبة<br><span class="text-[9px]">(5)</span></th>
-                            <th class="th-m1 w-8 col-m1">واجبات<br><span class="text-[9px]">(5)</span></th>
-                            <th class="th-m1 w-11 bg-blue-200 col-m1">محصلة<br>الشهر</th>
+                            <th class="border border-slate-300 py-1 bg-sky-50 col-m1">شفوي<br>(5)</th>
+                            <th class="border border-slate-300 py-1 bg-sky-50 col-m1">تحريري<br>(5)</th>
+                            <th class="border border-slate-300 py-1 bg-sky-50 col-m1">مواظبة<br>(5)</th>
+                            <th class="border border-slate-300 py-1 bg-sky-50 col-m1">واجبات<br>(5)</th>
+                            <th class="border border-slate-300 py-1 bg-sky-200 text-sky-950 col-m1">محصلة<br>(20)</th>
 
                             <!-- جمادى الآخرة -->
-                            <th class="th-m2 w-8 col-m2">شفوي<br><span class="text-[9px]">(5)</span></th>
-                            <th class="th-m2 w-8 col-m2">تحريري<br><span class="text-[9px]">(5)</span></th>
-                            <th class="th-m2 w-8 col-m2">مواظبة<br><span class="text-[9px]">(5)</span></th>
-                            <th class="th-m2 w-8 col-m2">واجبات<br><span class="text-[9px]">(5)</span></th>
-                            <th class="th-m2 w-11 bg-emerald-200 col-m2">محصلة<br>الشهر</th>
+                            <th class="border border-slate-300 py-1 bg-emerald-50 col-m2">شفوي<br>(5)</th>
+                            <th class="border border-slate-300 py-1 bg-emerald-50 col-m2">تحريري<br>(5)</th>
+                            <th class="border border-slate-300 py-1 bg-emerald-50 col-m2">مواظبة<br>(5)</th>
+                            <th class="border border-slate-300 py-1 bg-emerald-50 col-m2">واجبات<br>(5)</th>
+                            <th class="border border-slate-300 py-1 bg-emerald-200 text-emerald-950 col-m2">محصلة<br>(20)</th>
 
                             <!-- رجب -->
-                            <th class="th-m3 w-8 col-m3">شفوي<br><span class="text-[9px]">(5)</span></th>
-                            <th class="th-m3 w-8 col-m3">تحريري<br><span class="text-[9px]">(5)</span></th>
-                            <th class="th-m3 w-8 col-m3">مواظبة<br><span class="text-[9px]">(5)</span></th>
-                            <th class="th-m3 w-8 col-m3">واجبات<br><span class="text-[9px]">(5)</span></th>
-                            <th class="th-m3 w-11 bg-amber-200 col-m3">محصلة<br>الشهر</th>
+                            <th class="border border-slate-300 py-1 bg-amber-50 col-m3">شفوي<br>(5)</th>
+                            <th class="border border-slate-300 py-1 bg-amber-50 col-m3">تحريري<br>(5)</th>
+                            <th class="border border-slate-300 py-1 bg-amber-50 col-m3">مواظبة<br>(5)</th>
+                            <th class="border border-slate-300 py-1 bg-amber-50 col-m3">واجبات<br>(5)</th>
+                            <th class="border border-slate-300 py-1 bg-amber-200 text-amber-950 col-m3">محصلة<br>(20)</th>
 
                             <!-- شعبان -->
-                            <th class="th-m4 w-8 col-m4">شفوي<br><span class="text-[9px]">(5)</span></th>
-                            <th class="th-m4 w-8 col-m4">تحريري<br><span class="text-[9px]">(5)</span></th>
-                            <th class="th-m4 w-8 col-m4">مواظبة<br><span class="text-[9px]">(5)</span></th>
-                            <th class="th-m4 w-8 col-m4">واجبات<br><span class="text-[9px]">(5)</span></th>
-                            <th class="th-m4 w-11 bg-pink-200 col-m4">محصلة<br>الشهر</th>
+                            <th class="border border-slate-300 py-1 bg-purple-50 col-m4">شفوي<br>(5)</th>
+                            <th class="border border-slate-300 py-1 bg-purple-50 col-m4">تحريري<br>(5)</th>
+                            <th class="border border-slate-300 py-1 bg-purple-50 col-m4">مواظبة<br>(5)</th>
+                            <th class="border border-slate-300 py-1 bg-purple-50 col-m4">واجبات<br>(5)</th>
+                            <th class="border border-slate-300 py-1 bg-purple-200 text-purple-950 col-m4">محصلة<br>(20)</th>
 
                             <!-- المحصلة العامة -->
-                            <th class="th-final w-11 col-final">مجموع<br>الأشهر</th>
-                            <th class="th-final w-13 bg-purple-200 col-final">المحصلة<br>العامة (20)</th>
-                            <th class="th-final w-14 col-final">التقدير</th>
+                            <th class="border border-slate-300 py-1 bg-slate-200 col-final">المجموع<br>(80)</th>
+                            <th class="border border-slate-300 py-1 bg-indigo-100 text-indigo-950 col-final">المحصلة<br>(20)</th>
+                            <th class="border border-slate-300 py-1 bg-slate-200 col-final">التقدير</th>
                         </tr>
                     </thead>
-                    <tbody id="studentsTbody">
-                        <!-- يتم توليد صفوف الطلاب تلقائياً عبر JS -->
+                    <tbody id="gradesTableBody">
+                        <!-- يتم توليد صفوف الطلاب برمجياً -->
                     </tbody>
                 </table>
 
-                <!-- تذييل الكشف والتوقيعات الرسمية -->
-                <div class="flex items-center justify-between mt-4 pt-2 px-4 text-xs font-extrabold text-slate-800">
-                    <div>معلم المادة: الأستاذ / عمر حسان محمد عوض عبره</div>
-                    <div>توقيع المعلم: .................................</div>
-                    <div>يعتمد / وكيل الشؤون التعليمية: .................................</div>
-                    <div>مدير المدرسة: .................................</div>
+                <!-- تذييل التوقيعات -->
+                <div class="flex justify-between items-center mt-4 pt-2 text-xs font-extrabold text-slate-700">
+                    <span>معلم المادة: أ. عمر حسان محمد عوض عبره</span>
+                    <span>توقيع وكيل الشؤون التعليمية: ..............................</span>
+                    <span>اعتماد مدير المدرسة: ..............................</span>
                 </div>
-
             </div>
         </div>
     </main>
 
-    <!-- نافذة خيارات تنزيل ملف PDF (كامل أو لشهر / شهرين / ثلاثة) -->
-    <div id="pdfOptionsModal" class="no-print fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <!-- 1. نافذة إضافة طالب جديد بالاسم -->
+    <div id="addStudentModal" class="no-print fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
         <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full overflow-hidden border border-slate-200">
             <div class="px-5 py-4 bg-emerald-700 text-white flex items-center justify-between">
-                <h3 class="font-extrabold text-base flex items-center gap-2">
-                    <span>📄</span>
-                    <span>تخصيص تنزيل ملف الـ PDF</span>
-                </h3>
-                <button onclick="togglePdfModal()" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center text-white font-bold">✕</button>
+                <h3 class="font-extrabold text-base">➕ إضافة طالب / طالبة إلى الكشف</h3>
+                <button onclick="closeAddStudentModal()" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center text-white font-bold">✕</button>
             </div>
             <div class="p-5 space-y-4">
-                <p class="text-xs text-slate-600 font-bold">اختر الأشهر التي تريد إظهارها في ملف الـ PDF حسب طلب إدارة المدرسة:</p>
-                
-                <div class="grid grid-cols-2 gap-2.5">
-                    <label class="flex items-center gap-2 p-2.5 rounded-xl border border-blue-200 bg-blue-50/70 cursor-pointer font-bold text-xs text-blue-900">
-                        <input type="checkbox" id="chk_m1" checked class="w-4 h-4 accent-blue-600">
-                        <span>جمادى الأولى</span>
-                    </label>
-                    <label class="flex items-center gap-2 p-2.5 rounded-xl border border-emerald-200 bg-emerald-50/70 cursor-pointer font-bold text-xs text-emerald-900">
-                        <input type="checkbox" id="chk_m2" checked class="w-4 h-4 accent-emerald-600">
-                        <span>جمادى الآخرة</span>
-                    </label>
-                    <label class="flex items-center gap-2 p-2.5 rounded-xl border border-amber-200 bg-amber-50/70 cursor-pointer font-bold text-xs text-amber-900">
-                        <input type="checkbox" id="chk_m3" checked class="w-4 h-4 accent-amber-600">
-                        <span>شهر رجب</span>
-                    </label>
-                    <label class="flex items-center gap-2 p-2.5 rounded-xl border border-pink-200 bg-pink-50/70 cursor-pointer font-bold text-xs text-pink-900">
-                        <input type="checkbox" id="chk_m4" checked class="w-4 h-4 accent-pink-600">
-                        <span>شهر شعبان</span>
-                    </label>
+                <div>
+                    <label class="block text-xs font-extrabold text-slate-700 mb-1.5">اسم الطالب / الطالبة الكامل <span class="text-rose-600">*</span></label>
+                    <input type="text" id="newStudentNameInput" placeholder="اكتب اسم الطالب أو الطالبة هنا..." onkeydown="if(event.key==='Enter') confirmAddStudent()" class="w-full rounded-xl border-2 border-slate-300 px-3.5 py-2.5 text-sm font-bold text-slate-900 focus:border-emerald-600 focus:outline-none">
                 </div>
-
-                <label class="flex items-center gap-2 p-2.5 rounded-xl border border-purple-200 bg-purple-50/70 cursor-pointer font-bold text-xs text-purple-900">
-                    <input type="checkbox" id="chk_final" checked class="w-4 h-4 accent-purple-600">
-                    <span>إظهار عمود المحصلة العامة النهائية والتقدير</span>
-                </label>
-
-                <div class="flex flex-wrap gap-1.5 pt-1">
-                    <button type="button" onclick="setPdfPreset([true,true,true,true,true])" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-[11px] font-bold text-slate-700">الكل (4 أشهر)</button>
-                    <button type="button" onclick="setPdfPreset([true,false,false,false,false])" class="px-2.5 py-1 rounded-lg bg-blue-100 hover:bg-blue-200 text-[11px] font-bold text-blue-800">جمادى أول فقط</button>
-                    <button type="button" onclick="setPdfPreset([true,true,false,false,true])" class="px-2.5 py-1 rounded-lg bg-emerald-100 hover:bg-emerald-200 text-[11px] font-bold text-emerald-800">أول شهرين</button>
-                    <button type="button" onclick="setPdfPreset([true,true,true,false,true])" class="px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-[11px] font-bold text-amber-800">أول 3 أشهر</button>
-                </div>
-
-                <div class="flex items-center justify-end gap-2 pt-3 border-t border-slate-100">
-                    <button onclick="togglePdfModal()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs">إلغاء</button>
-                    <button onclick="executeCustomPDF()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs shadow flex items-center gap-1.5">
-                        <span>⬇️</span>
-                        <span>تنزيل ملف PDF الآن</span>
-                    </button>
+                <div class="flex items-center justify-end gap-2 pt-2">
+                    <button onclick="closeAddStudentModal()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs">إلغاء</button>
+                    <button onclick="confirmAddStudent()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs shadow">حفظ وإضافة للكشف</button>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- نافذة إضافة أسماء الطلاب دفعة واحدة (Modal) -->
-    <div id="bulkModal" class="no-print fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <!-- 2. نافذة تعديل الأسماء والدرجات الشاملة -->
+    <div id="editModal" class="no-print fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
         <div class="bg-white rounded-2xl shadow-2xl max-w-lg w-full overflow-hidden border border-slate-200">
-            <div class="px-5 py-4 bg-slate-900 text-white flex items-center justify-between">
-                <h3 class="font-extrabold text-base">📋 إضافة قائمة أسماء الطلاب دفعة واحدة</h3>
+            <div class="px-5 py-4 bg-amber-600 text-white flex items-center justify-between">
+                <h3 class="font-extrabold text-base">✏️ تعديل اسم الطالب ودرجاته</h3>
+                <button onclick="closeEditModal()" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center text-white font-bold">✕</button>
+            </div>
+            <div class="p-5 space-y-4">
+                <!-- اختيار الطالب من القائمة -->
+                <div>
+                    <label class="block text-xs font-extrabold text-slate-700 mb-1">اختر الطالب / الطالبة للتعديل</label>
+                    <select id="editStudentSelect" onchange="loadEditStudentData()" class="w-full rounded-xl border-2 border-slate-200 bg-slate-50 px-3 py-2 text-xs sm:text-sm font-bold text-slate-800 focus:border-amber-500 focus:outline-none"></select>
+                </div>
+
+                <!-- حقل تعديل اسم الطالب -->
+                <div>
+                    <label class="block text-xs font-extrabold text-slate-700 mb-1">تعديل اسم الطالب / الطالبة</label>
+                    <input type="text" id="editStudentNameInput" placeholder="اكتب الاسم المعدل هنا..." class="w-full rounded-xl border-2 border-amber-300 bg-amber-50/40 px-3.5 py-2 text-sm font-extrabold text-slate-900 focus:border-amber-600 focus:bg-white focus:outline-none">
+                </div>
+
+                <!-- اختيار الشهر لتعديل درجاته -->
+                <div>
+                    <label class="block text-xs font-extrabold text-slate-700 mb-1">اختر الشهر لتعديل درجاته</label>
+                    <select id="editMonthSelect" onchange="loadEditMonthScores()" class="w-full rounded-xl border-2 border-slate-200 bg-slate-50 px-3 py-2 text-xs sm:text-sm font-bold text-slate-800 focus:border-amber-500 focus:outline-none">
+                        <option value="m1">شهر جمادى الأولى</option>
+                        <option value="m2">شهر جمادى الآخرة</option>
+                        <option value="m3">شهر رجب</option>
+                        <option value="m4">شهر شعبان</option>
+                    </select>
+                </div>
+
+                <!-- درجات البنود الأربعة -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+                    <div>
+                        <label class="block text-center text-xs font-extrabold text-slate-700 mb-1">شفوي (5)</label>
+                        <input type="number" step="0.5" min="0" max="5" id="ed_0" oninput="updateEditMonthPreview()" class="w-full text-center rounded-lg border border-slate-300 py-2 font-black text-base text-slate-900 focus:border-amber-500 focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-center text-xs font-extrabold text-slate-700 mb-1">تحريري (5)</label>
+                        <input type="number" step="0.5" min="0" max="5" id="ed_1" oninput="updateEditMonthPreview()" class="w-full text-center rounded-lg border border-slate-300 py-2 font-black text-base text-slate-900 focus:border-amber-500 focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-center text-xs font-extrabold text-slate-700 mb-1">مواظبة (5)</label>
+                        <input type="number" step="0.5" min="0" max="5" id="ed_2" oninput="updateEditMonthPreview()" class="w-full text-center rounded-lg border border-slate-300 py-2 font-black text-base text-slate-900 focus:border-amber-500 focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-center text-xs font-extrabold text-slate-700 mb-1">واجبات (5)</label>
+                        <input type="number" step="0.5" min="0" max="5" id="ed_3" oninput="updateEditMonthPreview()" class="w-full text-center rounded-lg border border-slate-300 py-2 font-black text-base text-slate-900 focus:border-amber-500 focus:outline-none">
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-indigo-50 border border-indigo-200">
+                    <span class="text-xs font-extrabold text-indigo-900">محصلة هذا الشهر التلقائية:</span>
+                    <span id="edMonthTotalPreview" class="text-base font-black text-indigo-700">0 / 20</span>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
+                    <button onclick="saveEditChanges(true)" class="px-3.5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs shadow">حفظ والانتقال للتالي ⬅️</button>
+                    <div class="flex items-center gap-2">
+                        <button onclick="closeEditModal()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs">إغلاق</button>
+                        <button onclick="saveEditChanges(false)" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs shadow">✅ حفظ التعديلات</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. نافذة لصق قائمة أسماء دفعة واحدة -->
+    <div id="bulkNamesModal" class="no-print fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-lg w-full overflow-hidden border border-slate-200">
+            <div class="px-5 py-4 bg-indigo-700 text-white flex items-center justify-between">
+                <h3 class="font-extrabold text-base">📋 إضافة قائمة أسماء دفعة واحدة</h3>
                 <button onclick="toggleBulkModal()" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center text-white font-bold">✕</button>
             </div>
-            <div class="p-5">
-                <p class="text-xs text-slate-600 font-semibold mb-2">انسخ أسماء الطلاب أو الطالبات والصقها هنا (كل اسم في سطر مستقل):</p>
-                <textarea id="bulkNamesInput" rows="8" placeholder="مثال:
-أحمد محمد علي السقاف
-سارة عبدالله صالح المقطري
-يوسف إبراهيم حسن الحداد
-فاطمة عمر سالم باوزير" class="w-full rounded-xl border-2 border-slate-200 p-3 text-sm font-bold text-slate-800 focus:border-indigo-600 focus:outline-none"></textarea>
-                <div class="flex items-center justify-end gap-2 mt-4">
+            <div class="p-5 space-y-3">
+                <p class="text-xs text-slate-600 font-semibold">الصق أسماء الطلاب أو الطالبات هنا (كل اسم في سطر مستقل):</p>
+                <textarea id="bulkNamesTextarea" rows="7" placeholder="أحمد محمد علي
+سعيد عبدالله صالح
+خالد يحيى الهمداني" class="w-full rounded-xl border-2 border-slate-200 p-3 text-sm font-bold text-slate-900 focus:border-indigo-600 focus:outline-none"></textarea>
+                <div class="flex items-center justify-end gap-2 pt-2">
                     <button onclick="toggleBulkModal()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs">إلغاء</button>
                     <button onclick="processBulkNames()" class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-xs shadow">إضافة الأسماء إلى الكشف</button>
                 </div>
@@ -476,105 +450,502 @@
         </div>
     </div>
 
+    <!-- 4. نافذة خيارات تنزيل PDF المخصص -->
+    <div id="pdfOptionsModal" class="no-print fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full overflow-hidden border border-slate-200">
+            <div class="px-5 py-4 bg-rose-700 text-white flex items-center justify-between">
+                <h3 class="font-extrabold text-base">📄 خيارات تنزيل الكشف بصيغة PDF</h3>
+                <button onclick="closePdfModal()" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center text-white font-bold">✕</button>
+            </div>
+            <div class="p-5 space-y-3">
+                <p class="text-xs font-bold text-slate-600">اختر الأشهر المطلوب تضمينها في ملف الـ PDF حسب طلب الإدارة:</p>
+                <div class="space-y-2">
+                    <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
+                        <input type="checkbox" id="chk_m1" checked class="w-4 h-4 accent-rose-600">
+                        <span class="text-xs font-extrabold text-slate-800">شهر جمادى الأولى</span>
+                    </label>
+                    <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
+                        <input type="checkbox" id="chk_m2" checked class="w-4 h-4 accent-rose-600">
+                        <span class="text-xs font-extrabold text-slate-800">شهر جمادى الآخرة</span>
+                    </label>
+                    <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
+                        <input type="checkbox" id="chk_m3" checked class="w-4 h-4 accent-rose-600">
+                        <span class="text-xs font-extrabold text-slate-800">شهر رجب</span>
+                    </label>
+                    <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
+                        <input type="checkbox" id="chk_m4" checked class="w-4 h-4 accent-rose-600">
+                        <span class="text-xs font-extrabold text-slate-800">شهر شعبان</span>
+                    </label>
+                    <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-indigo-200 bg-indigo-50/50 hover:bg-indigo-50 cursor-pointer">
+                        <input type="checkbox" id="chk_final" checked class="w-4 h-4 accent-indigo-600">
+                        <span class="text-xs font-extrabold text-indigo-900">إظهار أعمدة المحصلة العامة والتقدير</span>
+                    </label>
+                </div>
+                <div class="flex items-center justify-end gap-2 pt-3 border-t border-slate-100">
+                    <button onclick="closePdfModal()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs">إلغاء</button>
+                    <button onclick="exportCustomPDF()" class="px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-xs shadow">⬇️ تصدير وتنزيل PDF الآن</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <script>
         // =========================================================================
-        // حالة التطبيق والبيانات الافتراضية (الأشهر الأربعة: جمادى1، جمادى2، رجب، شعبان)
+        // 1. الحالة العامة والتخزين المحلي
         // =========================================================================
-        const STORAGE_KEY = 'omar_abra_grades_register_v2_4months';
-
-        let studentsData = [
-            { id: 1, name: 'أحمد محمد علي الحداد', m1: ['', '', '', ''], m2: ['', '', '', ''], m3: ['', '', '', ''], m4: ['', '', '', ''] },
-            { id: 2, name: 'سارة عبدالله صالح اليافعي', m1: ['', '', '', ''], m2: ['', '', '', ''], m3: ['', '', '', ''], m4: ['', '', '', ''] },
-            { id: 3, name: 'يوسف إبراهيم حسن السقاف', m1: ['', '', '', ''], m2: ['', '', '', ''], m3: ['', '', '', ''], m4: ['', '', '', ''] },
-            { id: 4, name: 'فاطمة عمر سالم باوزير', m1: ['', '', '', ''], m2: ['', '', '', ''], m3: ['', '', '', ''], m4: ['', '', '', ''] },
-            { id: 5, name: 'عبدالرحمن خالد محسن المقطري', m1: ['', '', '', ''], m2: ['', '', '', ''], m3: ['', '', '', ''], m4: ['', '', '', ''] },
-            { id: 6, name: 'مريم طارق أحمد الأهدل', m1: ['', '', '', ''], m2: ['', '', '', ''], m3: ['', '', '', ''], m4: ['', '', '', ''] },
-            { id: 7, name: 'حمزة عادل ناصر الشرجبي', m1: ['', '', '', ''], m2: ['', '', '', ''], m3: ['', '', '', ''], m4: ['', '', '', ''] },
-            { id: 8, name: 'نور الهدى سمير قاسم العولقي', m1: ['', '', '', ''], m2: ['', '', '', ''], m3: ['', '', '', ''], m4: ['', '', '', ''] }
-        ];
+        const STORAGE_KEY = 'omar_abra_grades_register_v3';
+        let studentsData = [];
 
         window.onload = function () {
-            loadFromLocal();
-            syncMeta();
+            loadFromStorage();
+            if (!Array.isArray(studentsData) || studentsData.length === 0) {
+                studentsData = [
+                    { id: 1, name: 'أحمد محمد علي السالمي', m1: ['', '', '', ''], m2: ['', '', '', ''], m3: ['', '', '', ''], m4: ['', '', '', ''] },
+                    { id: 2, name: 'عبدالله صالح يحيى الهمداني', m1: ['', '', '', ''], m2: ['', '', '', ''], m3: ['', '', '', ''], m4: ['', '', '', ''] },
+                    { id: 3, name: 'محمد خالد حسين الأهدل', m1: ['', '', '', ''], m2: ['', '', '', ''], m3: ['', '', '', ''], m4: ['', '', '', ''] }
+                ];
+            }
+            syncHeaderFields();
             renderTable();
         };
 
-        // إظهار رسالة إشعار أنيقة (بديل alert)
-        function showToast(message, type = 'success') {
-            const toastBox = document.getElementById('toastBox');
-            const toastInner = document.getElementById('toastInner');
-            const toastIcon = document.getElementById('toastIcon');
-            const toastMessage = document.getElementById('toastMessage');
-
-            toastMessage.textContent = message;
-            if (type === 'error') {
-                toastInner.className = 'px-5 py-3 rounded-2xl shadow-2xl text-white font-bold text-sm flex items-center gap-2.5 bg-rose-600 border border-rose-500';
-                toastIcon.textContent = '⚠️';
-            } else if (type === 'info') {
-                toastInner.className = 'px-5 py-3 rounded-2xl shadow-2xl text-white font-bold text-sm flex items-center gap-2.5 bg-indigo-600 border border-indigo-500';
-                toastIcon.textContent = '✨';
-            } else {
-                toastInner.className = 'px-5 py-3 rounded-2xl shadow-2xl text-white font-bold text-sm flex items-center gap-2.5 bg-emerald-600 border border-emerald-500';
-                toastIcon.textContent = '✅';
+        function saveToStorage() {
+            try {
+                const payload = {
+                    school: document.getElementById('schoolInput')?.value || '',
+                    grade: document.getElementById('gradeInput')?.value || '',
+                    subject: document.getElementById('subjectInput')?.value || '',
+                    year: document.getElementById('yearInput')?.value || '',
+                    students: studentsData
+                };
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+            } catch (e) {
+                // تجاهل أخطاء التخزين في وضع التصفح الخاص
             }
-
-            toastBox.classList.remove('hidden');
-            clearTimeout(window.toastTimer);
-            window.toastTimer = setTimeout(() => {
-                toastBox.classList.add('hidden');
-            }, 3200);
         }
 
-        // مزامنة بيانات الترويسة
-        function syncMeta() {
-            const school = document.getElementById('schoolSelect').value;
-            const subject = document.getElementById('subjectSelect').value;
-            const grade = document.getElementById('gradeInput').value;
-            const year = document.getElementById('yearInput').value;
+        function loadFromStorage() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return;
+                const parsed = JSON.parse(raw);
+                if (parsed && Array.isArray(parsed.students)) {
+                    studentsData = parsed.students;
+                }
+                if (parsed.school && document.getElementById('schoolInput')) {
+                    document.getElementById('schoolInput').value = parsed.school;
+                }
+                if (parsed.grade && document.getElementById('gradeInput')) {
+                    document.getElementById('gradeInput').value = parsed.grade;
+                }
+                if (parsed.subject && document.getElementById('subjectInput')) {
+                    document.getElementById('subjectInput').value = parsed.subject;
+                }
+                if (parsed.year && document.getElementById('yearInput')) {
+                    document.getElementById('yearInput').value = parsed.year;
+                }
+            } catch (e) {
+                // تجاهل أخطاء القراءة
+            }
+        }
 
-            document.getElementById('sheetSchool').textContent = `المدرسة: ${school}`;
-            document.getElementById('sheetSubjectGrade').innerHTML = `المادة: ${subject} &nbsp;|&nbsp; الصف: ${grade}`;
-            document.getElementById('sheetTermTitle').innerHTML = `الفصل الدراسي الثاني (جمادى الأولى • جمادى الآخرة • رجب • شعبان) &nbsp;|&nbsp; العام: ${year}`;
+        function syncHeaderFields() {
+            const pairs = [
+                ['schoolInput', 'sheetSchool'],
+                ['gradeInput', 'sheetGrade'],
+                ['subjectInput', 'sheetSubject'],
+                ['yearInput', 'sheetYear']
+            ];
+            pairs.forEach(([inpId, outId]) => {
+                const inp = document.getElementById(inpId);
+                const out = document.getElementById(outId);
+                if (inp && out) out.textContent = inp.value;
+            });
+            saveToStorage();
+        }
+
+        // إشعار أنيق (بديل alert)
+        function showToast(message, type = 'success') {
+            const box = document.getElementById('toastBox');
+            const inner = document.getElementById('toastInner');
+            const icon = document.getElementById('toastIcon');
+            const msg = document.getElementById('toastMessage');
+
+            msg.textContent = message;
+            if (type === 'error') {
+                inner.className = 'px-5 py-3 rounded-2xl shadow-2xl text-white font-bold text-sm flex items-center gap-2.5 bg-rose-600';
+                icon.textContent = '⚠️';
+            } else if (type === 'info') {
+                inner.className = 'px-5 py-3 rounded-2xl shadow-2xl text-white font-bold text-sm flex items-center gap-2.5 bg-indigo-600';
+                icon.textContent = '✨';
+            } else {
+                inner.className = 'px-5 py-3 rounded-2xl shadow-2xl text-white font-bold text-sm flex items-center gap-2.5 bg-emerald-600';
+                icon.textContent = '✅';
+            }
+            box.classList.remove('hidden');
+            clearTimeout(window.toastTimer);
+            window.toastTimer = setTimeout(() => box.classList.add('hidden'), 3500);
         }
 
         // =========================================================================
-        // استخراج أسماء الطلاب/الطالبات تلقائياً من صورة كشف ورقي أو لقطة شاشة (Gemini Vision)
+        // 2. رسم الجدول وحساب المحصلات تلقائياً
+        // =========================================================================
+        function roundClean(num) {
+            return Math.round(num * 10) / 10;
+        }
+
+        function escapeHtml(text) {
+            if (text === null || text === undefined) return '';
+            const div = document.createElement('div');
+            div.textContent = String(text);
+            return div.innerHTML;
+        }
+
+        function calculateStudentStats(st) {
+            const months = ['m1', 'm2', 'm3', 'm4'];
+            const monthTotals = {};
+            let totalAll = 0;
+            let activeMonthsCount = 0;
+
+            months.forEach(m => {
+                const arr = st[m] || ['', '', '', ''];
+                let hasAnyGrade = false;
+                let sum = 0;
+                arr.forEach(v => {
+                    if (v !== '' && v !== null && !isNaN(parseFloat(v))) {
+                        sum += parseFloat(v);
+                        hasAnyGrade = true;
+                    }
+                });
+                monthTotals[m] = hasAnyGrade ? roundClean(sum) : '-';
+                if (hasAnyGrade) {
+                    totalAll += sum;
+                    activeMonthsCount++;
+                }
+            });
+
+            const finalAvg = activeMonthsCount > 0 ? roundClean(totalAll / activeMonthsCount) : '-';
+            let gradeLabel = '-';
+            let gradeColor = 'font-bold text-slate-400';
+
+            if (finalAvg !== '-') {
+                if (finalAvg >= 18) { gradeLabel = 'ممتاز'; gradeColor = 'font-black text-emerald-700 bg-emerald-50'; }
+                else if (finalAvg >= 16) { gradeLabel = 'جيد جداً'; gradeColor = 'font-extrabold text-sky-700 bg-sky-50'; }
+                else if (finalAvg >= 13) { gradeLabel = 'جيد'; gradeColor = 'font-extrabold text-indigo-700 bg-indigo-50'; }
+                else if (finalAvg >= 10) { gradeLabel = 'مقبول'; gradeColor = 'font-bold text-amber-700 bg-amber-50'; }
+                else { gradeLabel = 'ضعيف'; gradeColor = 'font-black text-rose-700 bg-rose-50'; }
+            }
+
+            return {
+                monthTotals,
+                totalAllMonths: activeMonthsCount > 0 ? roundClean(totalAll) : '-',
+                finalAvg20: finalAvg,
+                gradeLabel,
+                gradeColor,
+                numericAvg: activeMonthsCount > 0 ? (totalAll / activeMonthsCount) : null
+            };
+        }
+
+        function renderTable() {
+            const tbody = document.getElementById('gradesTableBody');
+            if (!tbody) return;
+            tbody.innerHTML = '';
+
+            if (studentsData.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="26" class="py-8 text-center text-slate-400 font-bold text-sm">لا يوجد طلاب في الكشف حالياً. اضغط على "➕ إضافة طالب/ة بالاسم" للبدء.</td></tr>`;
+                updateClassStats();
+                saveToStorage();
+                return;
+            }
+
+            const monthConfigs = [
+                { key: 'm1', bg: 'bg-sky-50/40', totBg: 'bg-sky-100/80 text-sky-950' },
+                { key: 'm2', bg: 'bg-emerald-50/40', totBg: 'bg-emerald-100/80 text-emerald-950' },
+                { key: 'm3', bg: 'bg-amber-50/40', totBg: 'bg-amber-100/80 text-amber-950' },
+                { key: 'm4', bg: 'bg-purple-50/40', totBg: 'bg-purple-100/80 text-purple-950' }
+            ];
+
+            studentsData.forEach((st, index) => {
+                const stats = calculateStudentStats(st);
+                const tr = document.createElement('tr');
+                tr.className = 'hover:bg-indigo-50/30 transition';
+
+                let monthsHtml = '';
+                monthConfigs.forEach(mc => {
+                    const scores = st[mc.key] || ['', '', '', ''];
+                    for (let i = 0; i < 4; i++) {
+                        const val = scores[i] !== undefined && scores[i] !== '' ? scores[i] : '';
+                        monthsHtml += `
+                            <td class="border border-slate-300 p-0.5 ${mc.bg} col-${mc.key}">
+                                <input type="number" step="0.5" min="0" max="5" value="${val}"
+                                    oninput="updateScoreCell(${index}, '${mc.key}', ${i}, this)"
+                                    class="score-input" aria-label="درجة">
+                            </td>`;
+                    }
+                    monthsHtml += `
+                        <td id="tot_${mc.key}_${index}" class="border border-slate-300 px-1 py-1 font-black text-xs ${mc.totBg} col-${mc.key}">
+                            ${stats.monthTotals[mc.key]}
+                        </td>`;
+                });
+
+                tr.innerHTML = `
+                    <td class="border border-slate-300 font-extrabold text-slate-600 bg-slate-50">${index + 1}</td>
+                    <td class="border border-slate-300 p-1">
+                        <input type="text" value="${escapeHtml(st.name)}"
+                            onchange="updateStudentName(${index}, this.value)"
+                            class="name-input" placeholder="اكتب اسم الطالب...">
+                    </td>
+                    ${monthsHtml}
+                    <td id="totAll_${index}" class="border border-slate-300 px-1 py-1 font-extrabold text-slate-800 bg-slate-100 col-final">${stats.totalAllMonths}</td>
+                    <td id="avg20_${index}" class="border border-slate-300 px-1 py-1 font-black text-xs text-indigo-900 bg-indigo-100/80 col-final">${stats.finalAvg20}</td>
+                    <td id="grd_${index}" class="border border-slate-300 px-1 py-1 ${stats.gradeColor} col-final">${stats.gradeLabel}</td>
+                    <td class="no-print border border-slate-300 whitespace-nowrap px-1 py-1">
+                        <button onclick="openEditModal(${index})" class="bg-amber-100 hover:bg-amber-200 text-amber-900 font-extrabold px-2 py-1 rounded-lg text-[11px] transition" title="تعديل الاسم والدرجات">✏️ تعديل</button>
+                        <button onclick="removeStudent(${index})" class="bg-rose-50 hover:bg-rose-100 text-rose-600 font-bold px-1.5 py-1 rounded-lg text-[11px] transition" title="حذف الطالب">✕</button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+
+            updateClassStats();
+            saveToStorage();
+        }
+
+        function updateStudentName(studentIdx, newName) {
+            if (!studentsData[studentIdx]) return;
+            studentsData[studentIdx].name = newName.trim();
+            saveToStorage();
+        }
+
+        function updateScoreCell(studentIdx, monthKey, itemIdx, inputEl) {
+            let raw = inputEl.value.trim();
+            if (raw === '') {
+                studentsData[studentIdx][monthKey][itemIdx] = '';
+            } else {
+                let val = parseFloat(raw);
+                if (isNaN(val) || val < 0) val = 0;
+                if (val > 5) {
+                    val = 5;
+                    inputEl.value = 5;
+                    showToast('الحد الأقصى لكل بند هو 5 درجات!', 'info');
+                }
+                studentsData[studentIdx][monthKey][itemIdx] = val;
+            }
+            refreshStudentRowCalculations(studentIdx);
+            updateClassStats();
+            saveToStorage();
+        }
+
+        function refreshStudentRowCalculations(index) {
+            const st = studentsData[index];
+            if (!st) return;
+            const stats = calculateStudentStats(st);
+            ['m1', 'm2', 'm3', 'm4'].forEach(m => {
+                const cell = document.getElementById(`tot_${m}_${index}`);
+                if (cell) cell.textContent = stats.monthTotals[m];
+            });
+            const totAllEl = document.getElementById(`totAll_${index}`);
+            const avg20El = document.getElementById(`avg20_${index}`);
+            const grdEl = document.getElementById(`grd_${index}`);
+            if (totAllEl) totAllEl.textContent = stats.totalAllMonths;
+            if (avg20El) avg20El.textContent = stats.finalAvg20;
+            if (grdEl) {
+                grdEl.textContent = stats.gradeLabel;
+                grdEl.className = `border border-slate-300 px-1 py-1 ${stats.gradeColor} col-final`;
+            }
+        }
+
+        function updateClassStats() {
+            let exc = 0, help = 0, sumAvgs = 0, gradedCount = 0;
+            studentsData.forEach(st => {
+                const stats = calculateStudentStats(st);
+                if (stats.numericAvg !== null) {
+                    gradedCount++;
+                    sumAvgs += stats.numericAvg;
+                    if (stats.numericAvg >= 18) exc++;
+                    if (stats.numericAvg < 10) help++;
+                }
+            });
+            document.getElementById('statTotalStudents').textContent = studentsData.length;
+            document.getElementById('statExcellent').textContent = exc;
+            document.getElementById('statAverage').textContent = gradedCount > 0 ? `${roundClean(sumAvgs / gradedCount)} / 20` : '0';
+            document.getElementById('statNeedHelp').textContent = help;
+        }
+
+        // =========================================================================
+        // 3. نوافذ الإضافة والتعديل الشامل للأسماء والدرجات
+        // =========================================================================
+        function openAddStudentModal() {
+            const modal = document.getElementById('addStudentModal');
+            document.getElementById('newStudentNameInput').value = '';
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            setTimeout(() => document.getElementById('newStudentNameInput').focus(), 100);
+        }
+
+        function closeAddStudentModal() {
+            const modal = document.getElementById('addStudentModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function confirmAddStudent() {
+            const nameVal = document.getElementById('newStudentNameInput').value.trim();
+            if (!nameVal) {
+                showToast('يرجى كتابة اسم الطالب أو الطالبة أولاً!', 'error');
+                document.getElementById('newStudentNameInput').focus();
+                return;
+            }
+            studentsData.push({
+                id: Date.now(),
+                name: nameVal,
+                m1: ['', '', '', ''],
+                m2: ['', '', '', ''],
+                m3: ['', '', '', ''],
+                m4: ['', '', '', '']
+            });
+            closeAddStudentModal();
+            renderTable();
+            showToast(`تمت إضافة "${nameVal}" إلى الكشف بنجاح!`, 'success');
+        }
+
+        // نافذة تعديل الأسماء والدرجات
+        function openEditModal(studentIdx = 0) {
+            if (studentsData.length === 0) {
+                showToast('لا يوجد طلاب في الكشف للتعديل. أضف طالباً أولاً!', 'error');
+                openAddStudentModal();
+                return;
+            }
+            const select = document.getElementById('editStudentSelect');
+            select.innerHTML = studentsData.map((st, idx) =>
+                `<option value="${idx}">${idx + 1} - ${escapeHtml(st.name || 'طالب بدون اسم')}</option>`
+            ).join('');
+            select.value = Math.min(studentIdx, studentsData.length - 1);
+
+            loadEditStudentData();
+            const modal = document.getElementById('editModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeEditModal() {
+            const modal = document.getElementById('editModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function loadEditStudentData() {
+            const idx = parseInt(document.getElementById('editStudentSelect').value, 10);
+            const st = studentsData[idx];
+            if (!st) return;
+            document.getElementById('editStudentNameInput').value = st.name || '';
+            loadEditMonthScores();
+        }
+
+        function loadEditMonthScores() {
+            const idx = parseInt(document.getElementById('editStudentSelect').value, 10);
+            const monthKey = document.getElementById('editMonthSelect').value;
+            const st = studentsData[idx];
+            if (!st) return;
+            const arr = st[monthKey] || ['', '', '', ''];
+            for (let i = 0; i < 4; i++) {
+                document.getElementById(`ed_${i}`).value = arr[i] !== undefined ? arr[i] : '';
+            }
+            updateEditMonthPreview();
+        }
+
+        function updateEditMonthPreview() {
+            let sum = 0;
+            for (let i = 0; i < 4; i++) {
+                const inp = document.getElementById(`ed_${i}`);
+                let val = parseFloat(inp.value);
+                if (!isNaN(val)) {
+                    if (val > 5) { val = 5; inp.value = 5; }
+                    if (val < 0) { val = 0; inp.value = 0; }
+                    sum += val;
+                }
+            }
+            document.getElementById('edMonthTotalPreview').textContent = `${roundClean(sum)} / 20`;
+        }
+
+        function saveEditChanges(goNext = false) {
+            const idx = parseInt(document.getElementById('editStudentSelect').value, 10);
+            const monthKey = document.getElementById('editMonthSelect').value;
+            const st = studentsData[idx];
+            if (!st) return;
+
+            const updatedName = document.getElementById('editStudentNameInput').value.trim();
+            if (!updatedName) {
+                showToast('لا يمكن ترك اسم الطالب فارغاً!', 'error');
+                document.getElementById('editStudentNameInput').focus();
+                return;
+            }
+            st.name = updatedName;
+
+            const newArr = [];
+            for (let i = 0; i < 4; i++) {
+                const raw = document.getElementById(`ed_${i}`).value;
+                newArr.push(raw === '' ? '' : Math.min(5, Math.max(0, parseFloat(raw))));
+            }
+            st[monthKey] = newArr;
+
+            renderTable();
+
+            if (goNext && idx + 1 < studentsData.length) {
+                const select = document.getElementById('editStudentSelect');
+                select.options[idx].text = `${idx + 1} - ${st.name}`;
+                select.value = idx + 1;
+                loadEditStudentData();
+                showToast(`تم حفظ تعديلات "${st.name}" والانتقال للتالي`, 'success');
+            } else {
+                closeEditModal();
+                showToast(`تم حفظ تعديلات "${st.name}" بنجاح!`, 'success');
+            }
+        }
+
+        function removeStudent(index) {
+            studentsData.splice(index, 1);
+            renderTable();
+            showToast('تم حذف الطالب من الكشف', 'info');
+        }
+
+        // =========================================================================
+        // 4. استخراج الأسماء من صورة الكشف بالذكاء الاصطناعي (Gemini Vision)
         // =========================================================================
         function triggerImageOcr() {
             document.getElementById('rosterImageInput').click();
         }
 
         async function handleRosterImageUpload(event) {
-            const file = event.target.files?.[0];
+            const file = event.target.files[0];
             if (!file) return;
 
             const progressBox = document.getElementById('ocrProgressBox');
             const progressText = document.getElementById('ocrProgressText');
             progressBox.classList.remove('hidden');
-            progressText.textContent = 'جاري تجهيز الصورة وقراءة أسماء الطلاب/الطالبات بالذكاء الاصطناعي...';
+            progressText.textContent = 'جاري ضغط الصورة وقراءة أسماء الطلاب عبر الذكاء الاصطناعي...';
 
             try {
-                // ضغط وتصغير الصورة تلقائياً لضمان سرعة فائقة وعدم التعليق أبداً مع صور الكاميرا عالية الدقة
-                const compressedBase64 = await compressImageToBase64(file, 1400, 0.85);
+                const base64Data = await compressImageToBase64(file, 1024, 0.8);
+                const extractedNames = await extractNamesFromImageWithGemini(base64Data, 'image/jpeg');
 
-                const extractedNames = await extractNamesFromImageWithGemini(compressedBase64, 'image/jpeg');
                 if (!extractedNames || extractedNames.length === 0) {
-                    showToast('لم يتم العثور على أسماء واضحة في الصورة، تأكد من وضوح الكشف.', 'error');
+                    showToast('لم يتم العثور على أسماء واضحة في الصورة. جرب صورة أوضح.', 'error');
                     return;
                 }
 
-                // إذا كانت القائمة الحالية تحتوي فقط على الأسماء الافتراضية الفارغة من الدرجات، استبدلها بالأسماء المستخرجة
-                const hasAnyGrades = studentsData.some(st =>
-                    [...st.m1, ...st.m2, ...st.m3, ...(st.m4 || [])].some(v => v !== '' && v !== null)
-                );
-                if (!hasAnyGrades && studentsData.length <= 8) {
+                const isOnlyEmptyDefaults = studentsData.every(s =>
+                    [...s.m1, ...s.m2, ...s.m3, ...s.m4].every(v => v === '' || v === null)
+                ) && studentsData.length <= 5;
+
+                if (isOnlyEmptyDefaults) {
                     studentsData = [];
                 }
 
-                extractedNames.forEach((fullName, idx) => {
+                extractedNames.forEach((name, i) => {
                     studentsData.push({
-                        id: Date.now() + idx,
-                        name: fullName.trim(),
+                        id: Date.now() + i,
+                        name: name.trim(),
                         m1: ['', '', '', ''],
                         m2: ['', '', '', ''],
                         m3: ['', '', '', ''],
@@ -583,17 +954,16 @@
                 });
 
                 renderTable();
-                showToast(`تم استخراج وإضافة ${extractedNames.length} اسم طالب/ة من الصورة بنجاح!`, 'success');
+                showToast(`تم استخراج وإضافة ${extractedNames.length} اسم من الصورة بنجاح!`, 'success');
             } catch (err) {
-                showToast('تعذر قراءة الصورة حالياً، تأكد من اتصال الإنترنت وحاول مرة أخرى.', 'error');
+                showToast('تعذر الاتصال بالذكاء الاصطناعي لقراءة الصورة: ' + (err.message || 'تأكد من الإنترنت'), 'error');
             } finally {
                 progressBox.classList.add('hidden');
                 event.target.value = '';
             }
         }
 
-        // ضغط الصورة وتغيير أبعادها بذكاء للحفاظ على وضوح النصوص وتقليل الحجم بنسبة 90%
-        function compressImageToBase64(file, maxWidth = 1400, quality = 0.85) {
+        function compressImageToBase64(file, maxWidth = 1024, quality = 0.8) {
             return new Promise((resolve, reject) => {
                 const reader = new FileReader();
                 reader.onload = (e) => {
@@ -623,7 +993,6 @@
             });
         }
 
-        // الاتصال المباشر والسريع بـ Gemini Vision لاستخراج الأسماء سطراً بسطر
         async function extractNamesFromImageWithGemini(base64ImageData, mimeType) {
             const apiKey = "";
             const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
@@ -635,7 +1004,6 @@
             const payload = {
                 contents: [
                     {
-                        role: "user",
                         parts: [
                             { text: prompt },
                             {
@@ -651,29 +1019,24 @@
 
             for (let attempt = 0; attempt <= delays.length; attempt++) {
                 try {
-                    const controller = new AbortController();
-                    const timeoutId = setTimeout(() => controller.abort(), 25000); // مهلة 25 ثانية كحد أقصى لمنع التعليق
-
                     const response = await fetch(apiUrl, {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify(payload),
-                        signal: controller.signal
+                        body: JSON.stringify(payload)
                     });
-                    clearTimeout(timeoutId);
 
-                    if (!response.ok) throw new Error('API Error');
+                    if (!response.ok) {
+                        throw new Error(`خطأ من الخادم (${response.status})`);
+                    }
                     const result = await response.json();
                     const rawText = result?.candidates?.[0]?.content?.parts?.[0]?.text;
                     if (rawText) {
-                        // تنظيف الأسطر المستخرجة وإزالة أي ترقيم أو علامات زائدة
-                        const lines = rawText
+                        return rawText
                             .split('\n')
                             .map(line => line.replace(/^[\d\-\*\•\.\)\s]+/, '').trim())
                             .filter(line => line.length >= 3 && !line.includes('اسم الطالب') && !line.includes('الاسم'));
-                        return lines;
                     }
-                    throw new Error('Empty response');
+                    throw new Error('لم يتم استلام نص من النموذج');
                 } catch (e) {
                     if (attempt === delays.length) throw e;
                     await new Promise(r => setTimeout(r, delays[attempt]));
@@ -682,213 +1045,14 @@
         }
 
         // =========================================================================
-        // حساب محصلة كل شهر (من 20) والمحصلة العامة للأشهر الأربعة (من 20)
+        // 5. لصق الأسماء دفعة واحدة وتعبئة الدرجات التجريبية
         // =========================================================================
-        function calculateStudentStats(student) {
-            const m4Arr = student.m4 || ['', '', '', ''];
-
-            const sumArr = (arr) => arr.reduce((acc, val) => {
-                const num = parseFloat(val);
-                return acc + (isNaN(num) ? 0 : num);
-            }, 0);
-
-            const hasAnyInArr = (arr) => arr.some(val => val !== '' && val !== null && !isNaN(parseFloat(val)));
-
-            const s1 = sumArr(student.m1);
-            const s2 = sumArr(student.m2);
-            const s3 = sumArr(student.m3);
-            const s4 = sumArr(m4Arr);
-
-            const h1 = hasAnyInArr(student.m1);
-            const h2 = hasAnyInArr(student.m2);
-            const h3 = hasAnyInArr(student.m3);
-            const h4 = hasAnyInArr(m4Arr);
-
-            const activeMonthsCount = (h1 ? 1 : 0) + (h2 ? 1 : 0) + (h3 ? 1 : 0) + (h4 ? 1 : 0);
-            const totalAllMonths = s1 + s2 + s3 + s4;
-
-            // المحصلة العامة من 20 = مجموع محصلات الأشهر المرصودة ÷ عدد الأشهر المرصودة
-            const finalAvg20 = activeMonthsCount > 0 ? (totalAllMonths / activeMonthsCount) : 0;
-
-            let gradeLabel = '-';
-            let gradeColor = 'text-slate-400';
-            if (activeMonthsCount > 0) {
-                if (finalAvg20 >= 18) { gradeLabel = 'ممتاز'; gradeColor = 'text-emerald-700 font-black'; }
-                else if (finalAvg20 >= 16) { gradeLabel = 'جيد جداً'; gradeColor = 'text-blue-700 font-extrabold'; }
-                else if (finalAvg20 >= 13) { gradeLabel = 'جيد'; gradeColor = 'text-indigo-700 font-bold'; }
-                else if (finalAvg20 >= 10) { gradeLabel = 'مقبول'; gradeColor = 'text-amber-700 font-bold'; }
-                else { gradeLabel = 'ضعيف'; gradeColor = 'text-rose-700 font-black'; }
-            }
-
-            return {
-                s1: h1 ? roundClean(s1) : '-',
-                s2: h2 ? roundClean(s2) : '-',
-                s3: h3 ? roundClean(s3) : '-',
-                s4: h4 ? roundClean(s4) : '-',
-                totalAllMonths: activeMonthsCount > 0 ? roundClean(totalAllMonths) : '-',
-                finalAvg20: activeMonthsCount > 0 ? roundClean(finalAvg20) : '-',
-                rawAvg: activeMonthsCount > 0 ? finalAvg20 : null,
-                gradeLabel,
-                gradeColor
-            };
-        }
-
-        function roundClean(num) {
-            return Number.isInteger(num) ? num : Number(num.toFixed(1));
-        }
-
-        // =========================================================================
-        // رسم الجدول وتحديث الخلايا الفورية عند إدخال أي درجة
-        // =========================================================================
-        function renderTable() {
-            const tbody = document.getElementById('studentsTbody');
-            tbody.innerHTML = '';
-
-            studentsData.forEach((student, index) => {
-                if (!student.m4) student.m4 = ['', '', '', ''];
-                const stats = calculateStudentStats(student);
-                const tr = document.createElement('tr');
-                tr.className = index % 2 === 0 ? 'bg-white' : 'bg-slate-50/60';
-
-                tr.innerHTML = `
-                    <td class="font-bold text-slate-600">${index + 1}</td>
-                    <td>
-                        <input type="text" class="name-input" value="${escapeHtml(student.name)}" 
-                               onchange="updateStudentName(${index}, this.value)" placeholder="اكتب اسم الطالب/ة...">
-                    </td>
-
-                    <!-- جمادى الأولى -->
-                    ${renderMonthCells(index, 'm1', student.m1, 'col-m1')}
-                    <td id="s1_${index}" class="td-m1-sum col-m1">${stats.s1}</td>
-
-                    <!-- جمادى الآخرة -->
-                    ${renderMonthCells(index, 'm2', student.m2, 'col-m2')}
-                    <td id="s2_${index}" class="td-m2-sum col-m2">${stats.s2}</td>
-
-                    <!-- رجب -->
-                    ${renderMonthCells(index, 'm3', student.m3, 'col-m3')}
-                    <td id="s3_${index}" class="td-m3-sum col-m3">${stats.s3}</td>
-
-                    <!-- شعبان -->
-                    ${renderMonthCells(index, 'm4', student.m4, 'col-m4')}
-                    <td id="s4_${index}" class="td-m4-sum col-m4">${stats.s4}</td>
-
-                    <!-- المحصلة العامة -->
-                    <td id="totAll_${index}" class="td-final-sum col-final">${stats.totalAllMonths}</td>
-                    <td id="avg20_${index}" class="td-final-avg col-final">${stats.finalAvg20}</td>
-                    <td id="grd_${index}" class="${stats.gradeColor} col-final">${stats.gradeLabel}</td>
-
-                    <!-- زر حذف الصف (يُخفى عند الطباعة) -->
-                    <td class="no-print">
-                        <button onclick="removeStudent(${index})" class="text-rose-500 hover:text-rose-700 font-bold px-1.5 py-0.5 rounded hover:bg-rose-50" title="حذف الطالب">✕</button>
-                    </td>
-                `;
-                tbody.appendChild(tr);
-            });
-
-            updateDashboardStats();
-        }
-
-        function renderMonthCells(studentIdx, monthKey, values, colClass) {
-            return [0, 1, 2, 3].map(itemIdx => `
-                <td class="${colClass}">
-                    <input type="number" step="0.5" min="0" max="5" class="score-input" 
-                           value="${values[itemIdx]}"
-                           oninput="handleScoreInput(${studentIdx}, '${monthKey}', ${itemIdx}, this)"
-                           placeholder="-">
-                </td>
-            `).join('');
-        }
-
-        // التحقق الفوري من الدرجة (من 0 إلى 5) وتحديث محصلة الشهر والمحصلة العامة في نفس اللحظة
-        function handleScoreInput(studentIdx, monthKey, itemIdx, inputEl) {
-            let val = inputEl.value;
-            if (val !== '') {
-                let num = parseFloat(val);
-                if (num > 5) {
-                    num = 5;
-                    inputEl.value = 5;
-                    showToast('الحد الأقصى لكل بند هو 5 درجات!', 'info');
-                } else if (num < 0) {
-                    num = 0;
-                    inputEl.value = 0;
-                }
-                studentsData[studentIdx][monthKey][itemIdx] = num;
-            } else {
-                studentsData[studentIdx][monthKey][itemIdx] = '';
-            }
-
-            const stats = calculateStudentStats(studentsData[studentIdx]);
-            document.getElementById(`s1_${studentIdx}`).textContent = stats.s1;
-            document.getElementById(`s2_${studentIdx}`).textContent = stats.s2;
-            document.getElementById(`s3_${studentIdx}`).textContent = stats.s3;
-            document.getElementById(`s4_${studentIdx}`).textContent = stats.s4;
-            document.getElementById(`totAll_${studentIdx}`).textContent = stats.totalAllMonths;
-            document.getElementById(`avg20_${studentIdx}`).textContent = stats.finalAvg20;
-            
-            const grdCell = document.getElementById(`grd_${studentIdx}`);
-            grdCell.textContent = stats.gradeLabel;
-            grdCell.className = `${stats.gradeColor} col-final`;
-
-            updateDashboardStats();
-        }
-
-        function updateStudentName(studentIdx, newName) {
-            studentsData[studentIdx].name = newName.trim();
-        }
-
-        function addStudentRow() {
-            studentsData.push({
-                id: Date.now(),
-                name: '',
-                m1: ['', '', '', ''],
-                m2: ['', '', '', ''],
-                m3: ['', '', '', ''],
-                m4: ['', '', '', '']
-            });
-            renderTable();
-            showToast('تم إضافة صف طالب/ة جديد', 'info');
-        }
-
-        function removeStudent(index) {
-            studentsData.splice(index, 1);
-            renderTable();
-            showToast('تم حذف الصف من الكشف', 'info');
-        }
-
-        // تحديث البطاقات الإحصائية أعلى الصفحة
-        function updateDashboardStats() {
-            const total = studentsData.length;
-            let topCount = 0;
-            let weakCount = 0;
-            let sumAvgs = 0;
-            let gradedCount = 0;
-
-            studentsData.forEach(st => {
-                const stats = calculateStudentStats(st);
-                if (stats.rawAvg !== null) {
-                    gradedCount++;
-                    sumAvgs += stats.rawAvg;
-                    if (stats.rawAvg >= 18) topCount++;
-                    if (stats.rawAvg < 10) weakCount++;
-                }
-            });
-
-            const classAvg = gradedCount > 0 ? (sumAvgs / gradedCount).toFixed(1) : '0.0';
-
-            document.getElementById('statTotalStudents').textContent = total;
-            document.getElementById('statTopStudents').textContent = topCount;
-            document.getElementById('statClassAvg').textContent = `${classAvg} / 20`;
-            document.getElementById('statWeakStudents').textContent = weakCount;
-        }
-
-        // إضافة أسماء دفعة واحدة
         function toggleBulkModal() {
-            const modal = document.getElementById('bulkModal');
+            const modal = document.getElementById('bulkNamesModal');
             if (modal.classList.contains('hidden')) {
+                document.getElementById('bulkNamesTextarea').value = '';
                 modal.classList.remove('hidden');
                 modal.classList.add('flex');
-                document.getElementById('bulkNamesInput').focus();
             } else {
                 modal.classList.add('hidden');
                 modal.classList.remove('flex');
@@ -896,118 +1060,64 @@
         }
 
         function processBulkNames() {
-            const raw = document.getElementById('bulkNamesInput').value;
-            const lines = raw.split('\n').map(s => s.trim()).filter(Boolean);
+            const raw = document.getElementById('bulkNamesTextarea').value;
+            const lines = raw.split('\n').map(l => l.replace(/^[\d\-\*\•\.\)\s]+/, '').trim()).filter(Boolean);
             if (lines.length === 0) {
                 showToast('يرجى لصق اسم واحد على الأقل!', 'error');
                 return;
             }
-
             lines.forEach((name, idx) => {
                 studentsData.push({
                     id: Date.now() + idx,
-                    name: name,
+                    name,
                     m1: ['', '', '', ''],
                     m2: ['', '', '', ''],
                     m3: ['', '', '', ''],
                     m4: ['', '', '', '']
                 });
             });
-
-            document.getElementById('bulkNamesInput').value = '';
             toggleBulkModal();
             renderTable();
-            showToast(`تمت إضافة ${lines.length} طالب/ة إلى الكشف بنجاح!`, 'success');
+            showToast(`تمت إضافة ${lines.length} اسم إلى الكشف بنجاح!`, 'success');
         }
 
-        // تعبئة درجات تجريبية للتجربة السريعة
         function fillDemoGrades() {
+            if (studentsData.length === 0) {
+                showToast('أضف طلاباً أولاً لتعبئة درجات تجريبية!', 'error');
+                return;
+            }
+            const samples = [
+                [5, 4.5, 5, 5],
+                [4, 3.5, 4.5, 4],
+                [5, 5, 5, 4.5],
+                [3.5, 3, 4, 3.5]
+            ];
             studentsData.forEach((st, idx) => {
-                const base = idx % 3 === 0 ? 5 : (idx % 3 === 1 ? 4.5 : 4);
-                st.m1 = [base, Math.max(3, base - 0.5), 5, base];
-                st.m2 = [5, base, 5, Math.max(3.5, base - 0.5)];
-                st.m3 = [base, 5, 5, base];
-                st.m4 = [5, base, Math.max(4, base - 0.5), 5];
+                st.m1 = [...samples[idx % samples.length]];
+                st.m2 = [...samples[(idx + 1) % samples.length]];
+                st.m3 = [...samples[(idx + 2) % samples.length]];
+                st.m4 = [...samples[(idx + 3) % samples.length]];
             });
             renderTable();
-            showToast('تم تعبئة درجات الأشهر الأربعة وحساب المحصلات تلقائياً!', 'success');
-        }
-
-        function clearAllGrades() {
-            studentsData.forEach(st => {
-                st.m1 = ['', '', '', ''];
-                st.m2 = ['', '', '', ''];
-                st.m3 = ['', '', '', ''];
-                st.m4 = ['', '', '', ''];
-            });
-            renderTable();
-            showToast('تم تصفير جميع الدرجات في الكشف', 'info');
-        }
-
-        function escapeHtml(text) {
-            const div = document.createElement('div');
-            div.textContent = text || '';
-            return div.innerHTML;
+            showToast('تمت تعبئة درجات تجريبية وحساب المحصلات تلقائياً!', 'info');
         }
 
         // =========================================================================
-        // الحفظ والاسترجاع المحلي (LocalStorage)
+        // 6. تصدير PDF المخصص بحروف عربية متصلة وسليمة 100%
         // =========================================================================
-        function saveToLocal() {
-            const payload = {
-                school: document.getElementById('schoolSelect').value,
-                subject: document.getElementById('subjectSelect').value,
-                grade: document.getElementById('gradeInput').value,
-                year: document.getElementById('yearInput').value,
-                studentsData
-            };
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
-            showToast('تم حفظ كشف الدرجات على جهازك بنجاح!', 'success');
-        }
-
-        function loadFromLocal() {
-            try {
-                const raw = localStorage.getItem(STORAGE_KEY);
-                if (!raw) return;
-                const data = JSON.parse(raw);
-                if (data.school) document.getElementById('schoolSelect').value = data.school;
-                if (data.subject) document.getElementById('subjectSelect').value = data.subject;
-                if (data.grade) document.getElementById('gradeInput').value = data.grade;
-                if (data.year) document.getElementById('yearInput').value = data.year;
-                if (Array.isArray(data.studentsData) && data.studentsData.length > 0) {
-                    studentsData = data.studentsData.map(st => ({
-                        ...st,
-                        m4: st.m4 || ['', '', '', '']
-                    }));
-                }
-            } catch (e) {
-                // تجاهل في حال عدم وجود بيانات سابقة
-            }
-        }
-
-        // =========================================================================
-        // نافذة تخصيص وتصدير ملف PDF (كامل أو شهر واحد أو شهرين أو ثلاثة)
-        // =========================================================================
-        function togglePdfModal() {
+        function openPdfModal() {
             const modal = document.getElementById('pdfOptionsModal');
-            if (modal.classList.contains('hidden')) {
-                modal.classList.remove('hidden');
-                modal.classList.add('flex');
-            } else {
-                modal.classList.add('hidden');
-                modal.classList.remove('flex');
-            }
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
         }
 
-        function setPdfPreset(arr) {
-            document.getElementById('chk_m1').checked = arr[0];
-            document.getElementById('chk_m2').checked = arr[1];
-            document.getElementById('chk_m3').checked = arr[2];
-            document.getElementById('chk_m4').checked = arr[3];
-            document.getElementById('chk_final').checked = arr[4];
+        function closePdfModal() {
+            const modal = document.getElementById('pdfOptionsModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
         }
 
-        async function executeCustomPDF() {
+        async function exportCustomPDF() {
             const showM1 = document.getElementById('chk_m1').checked;
             const showM2 = document.getElementById('chk_m2').checked;
             const showM3 = document.getElementById('chk_m3').checked;
@@ -1015,135 +1125,72 @@
             const showFinal = document.getElementById('chk_final').checked;
 
             if (!showM1 && !showM2 && !showM3 && !showM4) {
-                showToast('يرجى اختيار شهر واحد على الأقل للتصدير!', 'error');
+                showToast('اختر شهراً واحداً على الأقل للتصدير!', 'error');
                 return;
             }
 
-            togglePdfModal();
+            closePdfModal();
+            showToast('جاري تجهيز ملف PDF بحروف عربية متصلة ودقة عالية...', 'info');
 
-            const selectedNames = [];
-            if (showM1) selectedNames.push('جمادى_الأولى');
-            if (showM2) selectedNames.push('جمادى_الآخرة');
-            if (showM3) selectedNames.push('رجب');
-            if (showM4) selectedNames.push('شعبان');
+            const sheet = document.getElementById('registerSheet');
+            const toggleCol = (cls, visible) => {
+                sheet.querySelectorAll('.' + cls).forEach(el => {
+                    el.style.display = visible ? '' : 'none';
+                });
+            };
 
-            const selectedTitleNames = [];
-            if (showM1) selectedTitleNames.push('جمادى الأولى');
-            if (showM2) selectedTitleNames.push('جمادى الآخرة');
-            if (showM3) selectedTitleNames.push('رجب');
-            if (showM4) selectedTitleNames.push('شعبان');
-
-            const element = document.getElementById('registerSheet');
-            const grade = document.getElementById('gradeInput').value.trim() || 'الصف';
-            const subject = document.getElementById('subjectSelect').value.trim() || 'المادة';
-            const monthsTag = selectedNames.length === 4 ? 'كامل_الفصل' : selectedNames.join('_و_');
-            const cleanFileName = `كشف_${subject}_${grade.replace(/[\\/:*?"<>|]/g, '_')}_${monthsTag}.pdf`;
-            const pdfBtn = document.getElementById('pdfBtn');
-
-            // حساب العرض الأنسب للورقة بناءً على عدد الأشهر المختارة ليكون الخط كبيراً وواضحاً
-            const activeCount = selectedNames.length;
-            const targetWidth = activeCount === 1 ? 820 : (activeCount === 2 ? 1020 : (activeCount === 3 ? 1180 : 1320));
-
-            pdfBtn.disabled = true;
-            pdfBtn.classList.add('opacity-75');
-            showToast(`جاري تجهيز ملف الـ PDF (${selectedTitleNames.join(' - ')}) بحروف عربية سليمة...`, 'info');
+            toggleCol('col-m1', showM1);
+            toggleCol('col-m2', showM2);
+            toggleCol('col-m3', showM3);
+            toggleCol('col-m4', showM4);
+            toggleCol('col-final', showFinal);
 
             try {
                 if (document.fonts && document.fonts.ready) {
                     await document.fonts.ready;
                 }
 
-                const currentScrollX = window.scrollX;
-                const currentScrollY = window.scrollY;
-                const year = document.getElementById('yearInput').value;
-
-                const canvas = await html2canvas(element, {
-                    scale: 2.3,
-                    useCORS: true,
-                    backgroundColor: '#ffffff',
-                    width: targetWidth,
-                    windowWidth: targetWidth + 200,
-                    scrollX: 0,
-                    scrollY: -currentScrollY,
-                    onclone: (clonedDoc) => {
-                        // إخفاء عمود الحذف وأزرار التحكم
-                        clonedDoc.querySelectorAll('.no-print').forEach(el => {
-                            el.style.display = 'none';
-                        });
-
-                        // إخفاء الأشهر غير المطلوبة في هذا التصدير
-                        if (!showM1) clonedDoc.querySelectorAll('.col-m1').forEach(el => el.classList.add('pdf-hide-col'));
-                        if (!showM2) clonedDoc.querySelectorAll('.col-m2').forEach(el => el.classList.add('pdf-hide-col'));
-                        if (!showM3) clonedDoc.querySelectorAll('.col-m3').forEach(el => el.classList.add('pdf-hide-col'));
-                        if (!showM4) clonedDoc.querySelectorAll('.col-m4').forEach(el => el.classList.add('pdf-hide-col'));
-                        if (!showFinal) clonedDoc.querySelectorAll('.col-final').forEach(el => el.classList.add('pdf-hide-col'));
-
-                        // تحديث عنوان الكشف في الـ PDF ليعكس الأشهر المختارة بالضبط
-                        const clonedTermTitle = clonedDoc.getElementById('sheetTermTitle');
-                        if (clonedTermTitle) {
-                            clonedTermTitle.innerHTML = `الفصل الدراسي الثاني (${selectedTitleNames.join(' • ')}) &nbsp;|&nbsp; العام: ${year}`;
+                if (typeof html2canvas === 'function' && window.jspdf) {
+                    const canvas = await html2canvas(sheet, {
+                        scale: 2,
+                        useCORS: true,
+                        backgroundColor: '#ffffff',
+                        onclone: (clonedDoc) => {
+                            clonedDoc.querySelectorAll('.no-print').forEach(el => el.style.display = 'none');
+                            clonedDoc.querySelectorAll('input').forEach(inp => {
+                                const span = clonedDoc.createElement('span');
+                                span.textContent = inp.value;
+                                span.style.fontWeight = '700';
+                                span.style.fontSize = '11px';
+                                span.style.color = '#0f172a';
+                                inp.parentNode.replaceChild(span, inp);
+                            });
                         }
+                    });
 
-                        // تحويل حقول الإدخال إلى نصوص ثابتة داخل النسخة المصورة لضمان وضوح الأرقام والأسماء 100%
-                        clonedDoc.querySelectorAll('.score-input, .name-input').forEach(inp => {
-                            const span = clonedDoc.createElement('span');
-                            span.textContent = inp.value || '-';
-                            span.style.fontWeight = '700';
-                            span.style.fontSize = inp.classList.contains('name-input') ? '12px' : '11.5px';
-                            span.style.display = 'block';
-                            span.style.textAlign = inp.classList.contains('name-input') ? 'right' : 'center';
-                            if (inp.classList.contains('name-input')) span.style.paddingRight = '6px';
-                            inp.parentNode.replaceChild(span, inp);
-                        });
+                    const { jsPDF } = window.jspdf;
+                    const pdf = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' });
+                    const pdfW = pdf.internal.pageSize.getWidth();
+                    const pdfH = pdf.internal.pageSize.getHeight();
+                    const imgW = pdfW - 10;
+                    const imgH = (canvas.height * imgW) / canvas.width;
+                    const finalH = imgH > (pdfH - 10) ? (pdfH - 10) : imgH;
 
-                        const clonedSheet = clonedDoc.getElementById('registerSheet');
-                        if (clonedSheet) {
-                            clonedSheet.style.boxShadow = 'none';
-                            clonedSheet.style.margin = '0';
-                            clonedSheet.style.width = `${targetWidth}px`;
-                            clonedSheet.style.minWidth = `${targetWidth}px`;
-                        }
-                    }
-                });
-
-                window.scrollTo(currentScrollX, currentScrollY);
-
-                const { jsPDF } = window.jspdf;
-                const pdf = new jsPDF({
-                    orientation: 'landscape',
-                    unit: 'mm',
-                    format: 'a4',
-                    compress: true
-                });
-
-                const pdfWidth = pdf.internal.pageSize.getWidth(); // 297mm
-                const pdfHeight = pdf.internal.pageSize.getHeight(); // 210mm
-                const imgWidth = pdfWidth;
-                const imgHeight = (canvas.height * imgWidth) / canvas.width;
-
-                const imgData = canvas.toDataURL('image/jpeg', 0.98);
-
-                let heightLeft = imgHeight;
-                let position = 0;
-
-                pdf.addImage(imgData, 'JPEG', 0, position, imgWidth, imgHeight, undefined, 'FAST');
-                heightLeft -= pdfHeight;
-
-                while (heightLeft > 2) {
-                    position = heightLeft - imgHeight;
-                    pdf.addPage();
-                    pdf.addImage(imgData, 'JPEG', 0, position, imgWidth, imgHeight, undefined, 'FAST');
-                    heightLeft -= pdfHeight;
+                    pdf.addImage(canvas.toDataURL('image/jpeg', 0.96), 'JPEG', 5, 5, imgW, finalH);
+                    const gradeName = (document.getElementById('gradeInput')?.value || 'الصف').replace(/\s+/g, '_');
+                    pdf.save(`كشف_درجات_${gradeName}.pdf`);
+                    showToast('تم تنزيل ملف PDF بنجاح وبحروف عربية سليمة!', 'success');
+                } else {
+                    window.print();
                 }
-
-                pdf.save(cleanFileName);
-                showToast(`تم تنزيل ملف PDF (${selectedTitleNames.join(' - ')}) بحروف عربية سليمة 100%!`, 'success');
             } catch (err) {
-                showToast('جاري فتح نافذة الطباعة لحفظ الملف كـ PDF...', 'info');
                 window.print();
             } finally {
-                pdfBtn.disabled = false;
-                pdfBtn.classList.remove('opacity-75');
+                toggleCol('col-m1', true);
+                toggleCol('col-m2', true);
+                toggleCol('col-m3', true);
+                toggleCol('col-m4', true);
+                toggleCol('col-final', true);
             }
         }
     </script>
